@@ -1,0 +1,43 @@
+{
+  "name": "project-hq",
+  "private": true,
+  "type": "module",
+  "description": "An agent-run personal project manager: one repo per project, agents do the work, you only see what needs you.",
+  "license": "MIT",
+  "workspaces": [
+    "cli"
+  ],
+  "scripts": {
+    "build:templates": "node scripts/build-templates.mjs",
+    "dev": "npm run build:templates && wrangler d1 migrations apply DB --local && wrangler dev",
+    "seed": "wrangler d1 execute DB --local --file scripts/seed.sql",
+    "typecheck": "npm run build:templates && tsc --noEmit -p tsconfig.json",
+    "test": "npm run build:templates && vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "setup": "node scripts/setup.mjs",
+    "deploy": "npm run build:templates && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.33.0",
+    "blakejs": "^1.2.1",
+    "hono": "^4.13.18",
+    "tweetnacl": "^1.0.3",
+    "yaml": "^2.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.8.2",
+    "@cloudflare/workers-types": "^5.20261115.1",
+    "prettier": "3.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.162.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true,
+    "core-js-pure": false
+  }
+}

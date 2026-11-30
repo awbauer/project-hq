@@ -1,0 +1,5 @@
+node_modules
+.wrangler
+worker/src/generated
+package-lock.json
+templates/project/.pmo/status.md

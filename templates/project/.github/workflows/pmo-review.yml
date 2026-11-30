@@ -1,0 +1,36 @@
+# Agent code review on every PR, so the merge bar has a review even when no human looks.
+name: pmo-review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: pmo-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_bots: ${{ vars.PMO_BOT }}
+          use_sticky_comment: true
+          prompt: |
+            Review PR #${{ github.event.pull_request.number }} in ${{ github.repository }} against AGENTS.md.
+            Look for correctness bugs, security and privacy problems, missing tests, and anything that breaks the merge bar.
+            Be specific and brief. If the change is high risk (auth, data deletion, money, public exposure), add the label risk:high.
+            Do not approve or merge.
+          claude_args: --allowedTools "Bash(gh pr:*),Bash(gh issue:*),Read,Glob,Grep" --max-turns 30

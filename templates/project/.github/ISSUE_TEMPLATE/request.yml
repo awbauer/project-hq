@@ -1,0 +1,23 @@
+name: Request
+description: Ask the agent for a feature, change, bug fix, or revision.
+labels: ['pmo:request', 'agent:ready']
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [feature, change, bug, revision, question]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [next, now, later]
+  - type: textarea
+    id: request
+    attributes:
+      label: Request
+      description: What you want, in your own words. Screenshots welcome.
+    validations:
+      required: true

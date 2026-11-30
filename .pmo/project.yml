@@ -1,0 +1,8 @@
+autonomy: owner
+phase: build
+stack: cloudflare-worker-ts
+deploy: ''
+wip_limit: 1
+budget:
+  daily_agent_runs: 10
+notify: {}

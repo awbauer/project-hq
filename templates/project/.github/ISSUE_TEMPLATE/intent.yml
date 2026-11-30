@@ -1,0 +1,11 @@
+name: Intent
+description: A larger piece of work, written up as an intent before spec and build.
+labels: ['pmo:intent']
+body:
+  - type: textarea
+    id: intent
+    attributes:
+      label: Intent
+      description: What is wanted, for whom, and why. The agent turns this into work/<id>/intent.md.
+    validations:
+      required: true

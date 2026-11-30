@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./.dev.vars)", "Bash(git push --force:*)", "Bash(git push -f:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command' | grep -Eq -- '--no-verify|git push (-f|--force)[^-]|git push .*(origin )?(main|master)$' && { echo 'Blocked by .claude/settings.json: no --no-verify, no force-push, no direct push to the default branch. Open a PR.' >&2; exit 2; } || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

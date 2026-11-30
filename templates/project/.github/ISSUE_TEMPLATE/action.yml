@@ -1,0 +1,20 @@
+name: Action (agent → human)
+description: Something only the human can do (an account, a secret, money, a device).
+labels: ['human:action']
+body:
+  - type: textarea
+    id: action
+    attributes:
+      label: What to do
+      description: Exact steps, with links.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's needed
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [soon, blocking, fyi]
