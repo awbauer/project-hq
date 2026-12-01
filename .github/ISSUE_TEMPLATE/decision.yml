@@ -1,0 +1,40 @@
+name: Decision (agent → human)
+description: An agent needs a decision only the human can make.
+labels: ['human:decision']
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One sentence. What is blocked by it?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: 'One per line, as "A: …", "B: …"'
+    validations:
+      required: true
+  - type: input
+    id: recommendation
+    attributes:
+      label: Recommendation
+      description: Your pick and the reason, e.g. "A, because …"
+    validations:
+      required: true
+  - type: input
+    id: default
+    attributes:
+      label: Default if no answer
+      description: The option you'll apply at the deadline, or "none" if it must wait.
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: ISO date, e.g. 2026-12-05
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [soon, blocking, fyi]

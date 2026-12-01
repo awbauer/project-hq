@@ -1,0 +1,21 @@
+# Generic CI. The kickoff agent replaces this with the stack's real checks (format, typecheck, tests).
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: hashFiles('package-lock.json') != ''
+        run: npm ci && npm test --if-present
+      - if: hashFiles('pyproject.toml') != ''
+        run: pip install -e '.[test]' && pytest
+      - run: echo "CI ok"

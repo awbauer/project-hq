@@ -1,0 +1,17 @@
+{
+  "name": "project-hq",
+  "version": "0.1.0",
+  "description": "CLI for project-hq: request changes, revise them and answer agent decisions from your terminal.",
+  "type": "module",
+  "bin": {
+    "pmo": "pmo.mjs",
+    "project-hq": "pmo.mjs"
+  },
+  "files": [
+    "pmo.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

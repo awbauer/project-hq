@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "project-hq",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 } },
+  "workers_dev": true,
+  "preview_urls": false,
+  // IDs are intentionally omitted: wrangler provisions the database and bucket on first deploy,
+  // so no account-specific IDs live in this public repo.
+  "d1_databases": [{ "binding": "DB", "database_name": "project-hq", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "ATTACHMENTS", "bucket_name": "project-hq-attachments" }],
+  // Reconcile every 15 minutes; the daily digest and deadline sweep run on the 13:00 UTC tick.
+  "triggers": { "crons": ["*/15 * * * *", "0 13 * * *"] },
+  "vars": {
+    "PMO_TOPIC": "pmo-managed",
+    "DIGEST_HOUR_UTC": "13",
+  },
+  // Secrets (wrangler secret put, or `npm run setup`):
+  //   ALLOWED_GITHUB_LOGINS (comma-separated logins allowed to sign in), GITHUB_APP_ID, GITHUB_APP_SLUG, GITHUB_APP_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET,
+  //   SESSION_SECRET, PMO_API_TOKEN (CLI + MCP bearer token)
+  // Optional: SLACK_WEBHOOK_URL, SLACK_SIGNING_SECRET, SLACK_BOT_TOKEN, SLACK_CHANNEL, DISCORD_WEBHOOK_URL, NOTIFY_WEBHOOK_URL,
+  //   ANTHROPIC_API_KEY (summaries + routing), CLAUDE_CODE_OAUTH_TOKEN (copied into new project repos)
+}

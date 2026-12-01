@@ -1,0 +1,11 @@
+# project-hq ("pmo") settings for this repo. See https://github.com/awbauer/project-hq/blob/main/docs/adlc.md
+# owner: agents merge and deploy their own PRs once the merge bar is met.
+# gated: agents open PRs; the human merges (agents raise human:review).
+autonomy: { { AUTONOMY } }
+phase: intent # intent | build | operate | parked
+stack: '' # e.g. cloudflare-worker-ts, static-site, python-cli (the kickoff agent fills this in)
+deploy: '' # production URL, if any
+wip_limit: 1 # requests an agent works on at the same time
+budget:
+  daily_agent_runs: 10 # rule-based dispatches (CI fixes, status refreshes) per day
+notify: {} # per-project overrides, e.g. { quiet: true }
