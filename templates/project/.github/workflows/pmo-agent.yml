@@ -41,8 +41,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           label_trigger: agent:ready
-          # project-hq's GitHub App comments and labels on your behalf; let it wake the agent.
-          allowed_bots: ${{ vars.PMO_BOT }}
+          # project-hq's GitHub App (filled in when project-hq wrote this file) comments and labels on your behalf; let it wake the agent.
+          allowed_bots: '{{PMO_BOT}}'
           prompt: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.prompt || '' }}
           additional_permissions: |
             actions: read

@@ -5,7 +5,7 @@
  */
 import type { Env } from './env';
 import { botLogin, repoClient } from './github/app';
-import { commitFiles, ensureLabels, setActionsSecret, setActionsVariable } from './github/repo-files';
+import { commitFiles, ensureLabels, setActionsSecret } from './github/repo-files';
 import { dispatchTask } from './dispatch';
 import { renderTemplate } from './templates';
 import { audit, now } from './util';
@@ -55,12 +55,12 @@ export async function maybeOnboard(env: Env, repo: string) {
       AUTONOMY: autonomy,
       DATE: now().slice(0, 10),
       REPO: repo,
+      PMO_BOT: botLogin(env),
     },
     (p) => existing.has(p) || (agentsMd != null && (p === 'AGENTS.md' || p === 'CLAUDE.md')),
   );
   const branch = 'pmo/onboarding';
   await ensureLabels(gh, repo);
-  if (botLogin(env)) await setActionsVariable(gh, repo, 'PMO_BOT', botLogin(env)).catch(() => undefined);
   const secrets = await gh.get(`/repos/${repo}/actions/secrets`).catch(() => ({ secrets: [] }));
   const names = new Set((secrets.secrets ?? []).map((s: any) => s.name));
   if (!names.has('CLAUDE_CODE_OAUTH_TOKEN') && !names.has('ANTHROPIC_API_KEY') && env.CLAUDE_CODE_OAUTH_TOKEN)

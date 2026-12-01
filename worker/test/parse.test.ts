@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { closingRefs, parseDecision, parseFrontmatter, parseOptions, parseProjectYml } from '../src/parse';
 import { guessAutonomy } from '../src/onboard';
 import { parseCommand } from '../src/slack/commands';
-import { render } from '../src/templates';
+import { render, renderTemplate } from '../src/templates';
 
 const FORM = `### Question
 
@@ -88,8 +88,31 @@ describe('files', () => {
   });
   it('renders template vars and leaves unknown ones', () => {
     expect(
-      render('{{PROJECT_NAME}} {{NOPE}}', { PROJECT_NAME: 'x', IDEA: '', AUTONOMY: 'owner', DATE: '', REPO: '' }),
+      render('{{PROJECT_NAME}} {{NOPE}}', {
+        PROJECT_NAME: 'x',
+        IDEA: '',
+        AUTONOMY: 'owner',
+        DATE: '',
+        REPO: '',
+        PMO_BOT: '',
+      }),
     ).toBe('x {{NOPE}}');
+  });
+});
+
+describe('templates', () => {
+  it("writes project-hq's bot into the agent workflows so its comments can wake the agent", () => {
+    const files = renderTemplate({
+      PROJECT_NAME: 'x',
+      IDEA: 'i',
+      AUTONOMY: 'gated',
+      DATE: '2026-11-30',
+      REPO: 'o/x',
+      PMO_BOT: 'pmo-app[bot]',
+    });
+    expect(files['.github/workflows/pmo-agent.yml']).toContain("allowed_bots: 'pmo-app[bot]'");
+    expect(files['.github/workflows/pmo-review.yml']).toContain("allowed_bots: 'pmo-app[bot]'");
+    expect(Object.values(files).join('\n')).not.toMatch(/\{\{[A-Z_]+\}\}/);
   });
 });
 

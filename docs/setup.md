@@ -31,17 +31,17 @@ Set any of them with `npx wrangler secret put NAME`.
 
 ## GitHub App permissions
 
-- **Repository:** contents, issues, pull requests, workflows, administration, secrets and Actions variables: write. Actions, checks and Dependabot alerts: read.
+- **Repository:** contents, issues, pull requests, workflows, administration and secrets: write. Actions, checks and Dependabot alerts (`vulnerability_alerts`): read.
 - **Events:** issues, issue_comment, pull_request, push, repository, workflow_run.
 
-Administration, secrets and variables are what let "New idea" set up a repo completely, and onboarding add the agent credential. If you'd rather not grant them, remove them in the App settings, and set the topic, secret and `PMO_BOT` variable yourself.
+Administration and secrets are what let "New idea" set up a repo completely, and onboarding add the agent credential. If you'd rather not grant them, remove them in the App settings, and set the topic and secret yourself.
 
 ## Each managed repo needs
 
 - the project-hq App installed;
 - the [Claude GitHub App](https://github.com/apps/claude) installed, so the agent can push, comment and merge;
 - an Actions secret `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`), set automatically when project-hq has one;
-- an Actions variable `PMO_BOT` = `<app-slug>[bot]`, set automatically. It lets project-hq's comments and labels wake the agent.
+- `allowed_bots: '<app-slug>[bot]'` in `pmo-agent.yml` and `pmo-review.yml`, written automatically. It lets project-hq's comments and labels wake the agent.
 
 ## Slack
 
