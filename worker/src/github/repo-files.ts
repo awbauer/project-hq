@@ -48,11 +48,3 @@ export async function setActionsSecret(gh: GitHub, repo: string, name: string, v
     key_id: key.key_id,
   });
 }
-
-export async function setActionsVariable(gh: GitHub, repo: string, name: string, value: string) {
-  try {
-    await gh.patch(`/repos/${repo}/actions/variables/${name}`, { name, value });
-  } catch {
-    await gh.post(`/repos/${repo}/actions/variables`, { name, value });
-  }
-}

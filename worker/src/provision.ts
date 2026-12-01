@@ -1,7 +1,7 @@
 /** New idea → new repo, fully set up for agents, with a kickoff request already running. */
 import type { Actor, Env } from './env';
 import { appClient, botLogin, GitHub, installationClient } from './github/app';
-import { commitFiles, ensureLabels, setActionsSecret, setActionsVariable } from './github/repo-files';
+import { commitFiles, ensureLabels, setActionsSecret } from './github/repo-files';
 import { createRequest } from './requests';
 import { syncRepo, type RepoInfo } from './sweep';
 import { kickoffIntent, renderTemplate } from './templates';
@@ -59,6 +59,7 @@ export async function createProject(env: Env, userToken: string, input: NewProje
     AUTONOMY: autonomy,
     DATE: date,
     REPO: repo,
+    PMO_BOT: botLogin(env),
   });
   files['work/0001-kickoff/intent.md'] = kickoffIntent(name, input.idea, date);
   files['README.md'] =
@@ -73,7 +74,6 @@ export async function createProject(env: Env, userToken: string, input: NewProje
   );
   await gh.put(`/repos/${repo}/topics`, { names: [env.PMO_TOPIC] });
   await ensureLabels(gh, repo);
-  if (botLogin(env)) await setActionsVariable(gh, repo, 'PMO_BOT', botLogin(env));
   if (env.CLAUDE_CODE_OAUTH_TOKEN)
     await setActionsSecret(gh, repo, 'CLAUDE_CODE_OAUTH_TOKEN', env.CLAUDE_CODE_OAUTH_TOKEN);
   else if (env.ANTHROPIC_API_KEY) await setActionsSecret(gh, repo, 'ANTHROPIC_API_KEY', env.ANTHROPIC_API_KEY);

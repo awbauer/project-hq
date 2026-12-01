@@ -26,7 +26,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          allowed_bots: ${{ vars.PMO_BOT }}
+          allowed_bots: '{{PMO_BOT}}'
           use_sticky_comment: true
           prompt: |
             Review PR #${{ github.event.pull_request.number }} in ${{ github.repository }} against AGENTS.md.

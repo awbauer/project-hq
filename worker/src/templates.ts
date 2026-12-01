@@ -6,6 +6,8 @@ export interface TemplateVars {
   AUTONOMY: 'owner' | 'gated';
   DATE: string;
   REPO: string;
+  /** project-hq's bot login (`<app-slug>[bot]`), allowed to wake the agent. */
+  PMO_BOT: string;
 }
 
 export function render(text: string, vars: TemplateVars) {
