@@ -1,5 +1,5 @@
 {
-  "name": "project-hq",
+  "name": "project-hq-worker",
   "private": true,
   "type": "module",
   "description": "An agent-run personal project manager: one repo per project, agents do the work, you only see what needs you.",
